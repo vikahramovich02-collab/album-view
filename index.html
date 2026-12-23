@@ -146,7 +146,7 @@ let rs=0;function resize(){if(fly){rs=setTimeout(resize,200);return;}setZ(1,0,0)
 </script><script>
 (async()=>{const t=document.getElementById('lt'),bar=document.getElementById('lb'),fail=m=>{t.textContent=m;bar.parentNode.hidden=true;};
 const key=location.hash.slice(1);if(!/^[\w-]{22}$/.test(key))return fail('Ссылка скопирована не целиком. Попросите прислать её ещё раз.');
-try{const r=await fetch('album.bin?v=c959a6f8');if(!r.ok)throw 0;const total=9802886,buf=new Uint8Array(total);let n=0;const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;buf.set(value,n);n+=value.length;bar.style.transform='scaleX('+n/total+')';}
+try{const r=await fetch('album.bin?v=59398255');if(!r.ok)throw 0;const total=9954429,buf=new Uint8Array(total);let n=0;const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;buf.set(value,n);n+=value.length;bar.style.transform='scaleX('+n/total+')';}
 const raw=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0)),K=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);let p;
 try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},K,buf.subarray(12));}catch(e){return fail('Ссылка скопирована не целиком. Попросите прислать её ещё раз.');}
 const L=new DataView(p).getUint32(0,true),head=JSON.parse(new TextDecoder().decode(new Uint8Array(p,4,L)));let o=4+L;const I={};for(const[k,m,l]of head){I[k]=URL.createObjectURL(new Blob([new Uint8Array(p,o,l)],{type:m}));o+=l;}
